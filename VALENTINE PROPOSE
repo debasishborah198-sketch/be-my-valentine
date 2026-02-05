@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <!-- Cute font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      width: 320px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    img {
+      width: 150px;
+      margin: 15px 0;
+    }
+
+    .buttons {
+      position: relative;
+      height: 140px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      animation: bounce 1s infinite;
+    }
+
+    .no {
+      background: #bdbdbd;
+      left: 20%;
+      top: 0;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -8px); }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hearts container -->
+  <div id="hearts"></div>
+
+  <div class="card">
+    <h1 id="question">Will you be my Valentine? 💘</h1>
+
+    <!-- Cute bear GIF -->
+    <img src="https://media.tenor.com/0AVbKGY_MxMAAAAi/bear-love.gif" alt="cute bear">
+
+    <div class="buttons" id="buttons">
+      <button class="yes" id="yesBtn">Yes 💕</button>
+      <button class="no" id="noBtn">No 😢</button>
+    </div>
+
+    <div id="success" class="hidden">
+      <h1>Knew you’d say yes! 🥰💖</h1>
+      <p>You’re officially my Valentine 💐</p>
+    </div>
+  </div>
+
+  <!-- Cute pop sound -->
+  <audio id="popSound" src="https://assets.mixkit.co/sfx/preview/mixkit-game-click-1114.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const success = document.getElementById("success");
+    const question = document.getElementById("question");
+    const buttons = document.getElementById("buttons");
+    const popSound = document.getElementById("popSound");
+
+    // TELEPORT no button
+    function teleportNo() {
+      const card = document.querySelector(".card");
+      const rect = card.getBoundingClientRect();
+
+      const maxX = rect.width - noBtn.offsetWidth;
+      const maxY = rect.height - noBtn.offsetHeight - 80;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+
+      // grow YES button
+      const size = parseFloat(getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = size * 1.15 + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", teleportNo);
+    noBtn.addEventListener("touchstart", teleportNo);
+
+    // YES click
+    yesBtn.addEventListener("click", () => {
+      popSound.play();
+      question.classList.add("hidden");
+      buttons.classList.add("hidden");
+      success.classList.remove("hidden");
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
